@@ -1,5 +1,19 @@
-// Backend API URL - your PC's local IP (from ipconfig IPv4)
-// const LOCAL_IP = '192.168.1.100';
-// Physical device via Expo Go always uses the local network IP
-// export const API_URL = `http://${LOCAL_IP}:8001`;
-export const API_URL = "https://nutrimove1-1.onrender.com";
+const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+
+export const API_URL = configuredApiUrl?.replace(/\/+$/, '') ?? '';
+
+export const getApiUrl = (path: string): string => {
+  if (!API_URL) {
+    throw new Error(
+      'Backend URL is not configured. Add EXPO_PUBLIC_API_URL to NutriMove/.env, then restart Expo with npx expo start -c.'
+    );
+  }
+
+  if (!/^https?:\/\//i.test(API_URL)) {
+    throw new Error(
+      'Backend URL is invalid. EXPO_PUBLIC_API_URL must start with https:// or http://.'
+    );
+  }
+
+  return `${API_URL}${path.startsWith('/') ? path : `/${path}`}`;
+};
