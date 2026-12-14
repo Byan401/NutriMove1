@@ -2,6 +2,23 @@ import { supabase } from './supabase';
 import * as ImagePicker from 'expo-image-picker';
 
 export const nutritionService = {
+  addNutritionLog: async (log: {
+    user_id: string;
+    meal_type: string;
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+    date: string;
+  }) => {
+    const { data, error } = await supabase
+      .from('nutrition_logs')
+      .insert(log)
+      .select()
+      .single();
+    return { data, error };
+  },
+
   uploadImage: async (userId: string, imageUri: string) => {
     const fileExt = imageUri.split('.').pop();
     const fileName = `${Date.now()}.${fileExt}`;

@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   },
   foodName: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
   },
   mealType: {

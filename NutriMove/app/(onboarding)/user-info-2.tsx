@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { authService } from '../../services/auth.service';
 import { supabase } from '../../services/supabase';
 import {
   View,
@@ -54,7 +55,7 @@ export default function UserInfo2() {
     if (!step1Raw) { Alert.alert('Error', 'Missing info from step 1'); return; }
     const step1Data = JSON.parse(step1Raw);
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const user = await authService.getCurrentUser();
     if (!user) { Alert.alert('Error', 'No user found'); return; }
 
     const { error } = await supabase.from('profiles').upsert({
@@ -83,7 +84,7 @@ export default function UserInfo2() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.header}>
-        <Text style={styles.title}>What's your goal?</Text>
+        <Text style={styles.title}>What&apos;s your goal?</Text>
         <Text style={styles.subtitle}>Choose your primary fitness objective</Text>
       </View>
 
@@ -203,7 +204,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
     marginBottom: 12,
   },
@@ -239,6 +240,6 @@ const styles = StyleSheet.create({
   buttonText: {
     color: Colors.text,
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
   },
 });

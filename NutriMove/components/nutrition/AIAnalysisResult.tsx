@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   },
   confidenceText: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: 600,
   },
   nutritionGrid: {
     flexDirection: 'row',
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   },
   saveLabel: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
     marginBottom: 12,
   },
@@ -216,6 +216,6 @@ const styles = StyleSheet.create({
   mealBtnText: {
     fontSize: 12,
     color: Colors.text,
-    fontWeight: '500',
+    fontWeight: 500,
   },
 });

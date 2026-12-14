@@ -45,7 +45,7 @@ export default function TabLayout() {
             <Ionicons 
               name={focused ? 'home' : 'home-outline'} 
               size={size} 
-              color={color} 
+              color={typeof color === 'string' ? color : Colors.textMuted}
             />
           ),
         }}
@@ -59,7 +59,7 @@ export default function TabLayout() {
             <Ionicons 
               name={focused ? 'barbell' : 'barbell-outline'} 
               size={size} 
-              color={color} 
+              color={typeof color === 'string' ? color : Colors.textMuted}
             />
           ),
         }}
@@ -73,7 +73,7 @@ export default function TabLayout() {
             <Ionicons 
               name={focused ? 'restaurant' : 'restaurant-outline'} 
               size={size} 
-              color={color} 
+              color={typeof color === 'string' ? color : Colors.textMuted}
             />
           ),
         }}
@@ -87,7 +87,7 @@ export default function TabLayout() {
             <Ionicons 
               name={focused ? 'calendar' : 'calendar-outline'} 
               size={size} 
-              color={color} 
+              color={typeof color === 'string' ? color : Colors.textMuted}
             />
           ),
         }}
@@ -101,7 +101,7 @@ export default function TabLayout() {
             <Ionicons 
               name={focused ? 'person' : 'person-outline'} 
               size={size} 
-              color={color} 
+              color={typeof color === 'string' ? color : Colors.textMuted}
             />
           ),
         }}

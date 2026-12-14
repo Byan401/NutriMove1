@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
   },
   infoValue: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
   },
 
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
   },
   editTitle: {
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: 700,
     color: Colors.text,
     marginBottom: 8,
   },
@@ -399,7 +399,7 @@ const styles = StyleSheet.create({
   },
   saveText: {
     color: Colors.text,
-    fontWeight: '700',
+    fontWeight: 700,
   },
   cancelButton: {
     flex: 1,
@@ -412,6 +412,6 @@ const styles = StyleSheet.create({
   },
   cancelText: {
     color: Colors.textSecondary,
-    fontWeight: '600',
+    fontWeight: 600,
   },
 });

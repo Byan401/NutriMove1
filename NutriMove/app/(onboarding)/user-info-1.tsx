@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
   },
   input: {
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
   genderText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.textSecondary,
   },
   genderTextActive: {
@@ -277,6 +277,6 @@ const styles = StyleSheet.create({
   buttonText: {
     color: Colors.text,
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
   },
 });

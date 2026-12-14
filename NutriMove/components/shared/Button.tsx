@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
   },
   primaryText: {
     color: Colors.text,

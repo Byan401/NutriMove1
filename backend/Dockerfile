@@ -1,13 +1,21 @@
 FROM python:3.11-slim
 
-WORKDIR /app
+RUN useradd -m -u 1000 user
 
-COPY requirements.txt .
+WORKDIR /home/user/app
 
-RUN pip install --no-cache-dir -r requirements.txt
+COPY --chown=user requirements.txt .
 
-COPY . .
+RUN pip install --no-cache-dir --user -r requirements.txt
 
-EXPOSE 8001
+COPY --chown=user . .
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
+USER user
+
+ENV HOME=/home/user
+ENV PATH=/home/user/.local/bin:$PATH
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8000
+
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]

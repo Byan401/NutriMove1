@@ -84,13 +84,13 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: 500,
     color: Colors.text,
   },
   value: {
     fontSize: 13,
     color: Colors.textSecondary,
-    fontWeight: '600',
+    fontWeight: 600,
   },
   barContainer: {
     backgroundColor: Colors.backgroundLight,

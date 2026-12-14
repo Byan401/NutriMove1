@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   },
   actionTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.black,
   },
   actionSubtitle: {
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
   },
   actionTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
   },
   actionSubtitle: {

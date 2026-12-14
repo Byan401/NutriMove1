@@ -59,18 +59,16 @@ export default function Index() {
     );
   }
 
-  // 1️⃣ First priority: onboarding
+  // Authentication comes first so signed-out users cannot enter onboarding.
+  if (!user) {
+    return <Redirect href="/(auth)/sign-in" />;
+  }
+
   if (!onboardingDone) {
     return <Redirect href="/(onboarding)/user-info-1" />;
   }
 
-  // 2️⃣ Auth check
-  if (user) {
-    return <Redirect href="/(tabs)/home" />;
-  }
-
-  // 3️⃣ Not logged in
-  return <Redirect href="/(auth)/sign-in" />;
+  return <Redirect href="/(tabs)/home" />;
 }
 
 const styles = StyleSheet.create({

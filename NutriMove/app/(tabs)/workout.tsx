@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Modal,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/Colors';
@@ -58,7 +59,6 @@ export default function Workout() {
   const saveWorkout = async (sectionType: string) => {
     if (!user) return;
 
-    setSavingWorkout(true);
     const section = WORKOUT_SECTIONS.find((s) => s.type === sectionType);
     if (!section) return;
 
@@ -66,23 +66,38 @@ export default function Workout() {
       (ex) => completedExercises[`${sectionType}-${ex}`]
     ).length;
 
-    await workoutService.addWorkout({
-      user_id: user.id,
-      workout_type: section.type,
-      completed_count: completed,
-      date: new Date().toISOString().split('T')[0],
-      duration: 45,
-    });
+    setSavingWorkout(true);
+    try {
+      const { error } = await workoutService.addWorkout({
+        user_id: user.id,
+        workout_type: section.type,
+        completed_count: completed,
+        date: new Date().toISOString().split('T')[0],
+        duration: 45,
+      });
 
-    setSavingWorkout(false);
-    setShowSuccessModal(true);
-    setTimeout(() => setShowSuccessModal(false), 2000);
+      if (error) {
+        console.error('Failed to save workout:', error);
+        Alert.alert('Save failed', error.message);
+        return;
+      }
 
-    // Clear checkboxes
-    section.exercises.forEach((ex) => {
-      const key = `${sectionType}-${ex}`;
-      setCompletedExercises((prev) => ({ ...prev, [key]: false }));
-    });
+      setShowSuccessModal(true);
+      setTimeout(() => setShowSuccessModal(false), 2000);
+
+      section.exercises.forEach((ex) => {
+        const key = `${sectionType}-${ex}`;
+        setCompletedExercises((prev) => ({ ...prev, [key]: false }));
+      });
+    } catch (error) {
+      console.error('Failed to save workout:', error);
+      Alert.alert(
+        'Save failed',
+        error instanceof Error ? error.message : 'Please try again.'
+      );
+    } finally {
+      setSavingWorkout(false);
+    }
   };
 
   const getCompletedCount = (sectionType: string) => {
@@ -295,7 +310,7 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: Colors.text,
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
   },
   modalOverlay: {
     flex: 1,

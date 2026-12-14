@@ -1,10 +1,10 @@
 {
   "expo": {
     "name": "NutriMove",
-    "slug": "NutriMove",
+    "slug": "nutrimove",
     "version": "1.0.0",
 
-    "scheme": "NutriMove",
+    "scheme": "nutrimove",
     "platforms": ["ios", "android"],
     "web": {
       "bundler": "metro",
@@ -22,12 +22,6 @@
     "icon": "./assets/icon.png",
 
     "userInterfaceStyle": "light",
-
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true

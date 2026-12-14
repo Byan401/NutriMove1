@@ -62,7 +62,7 @@ import { Colors } from '../constants/Colors';
 export default function RootLayout() {
   return (
     <View style={{ flex: 1, backgroundColor: Colors.background }}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="light-content" />
       <Slot />
     </View>
   );

@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   label: {
     color: Colors.text,
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: 600,
     marginBottom: 8,
   },
   input: {

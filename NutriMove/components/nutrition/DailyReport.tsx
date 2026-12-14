@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: '700',
+    fontWeight: 700,
     color: Colors.text,
   },
   date: {
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: 700,
     letterSpacing: 0.5,
   },
   section: {
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: 700,
     color: Colors.text,
     marginBottom: 12,
   },
@@ -266,11 +266,11 @@ const styles = StyleSheet.create({
   statLabel: {
     fontSize: 12,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: 500,
   },
   statValue: {
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: 700,
     color: Colors.text,
     marginVertical: 4,
   },
@@ -295,11 +295,11 @@ const styles = StyleSheet.create({
   remainingLabel: {
     fontSize: 13,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: 500,
   },
   remainingValue: {
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: 700,
   },
   macroRow: {
     flexDirection: 'row',
@@ -325,16 +325,16 @@ const styles = StyleSheet.create({
   },
   macroValue: {
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: 700,
   },
   macroLabel: {
     fontSize: 12,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: 500,
   },
   macroNumber: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: 700,
     color: Colors.text,
     marginTop: 4,
   },
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.text,
     lineHeight: 20,
-    fontWeight: '500',
+    fontWeight: 500,
   },
   suggestionsContainer: {
     marginTop: 12,
@@ -365,7 +365,7 @@ const styles = StyleSheet.create({
   },
   suggestionsTitle: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.textSecondary,
     marginBottom: 8,
   },
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
   },
   suggestionFood: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
     marginBottom: 2,
   },
@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
   suggestionCalories: {
     fontSize: 11,
     color: Colors.textMuted,
-    fontWeight: '600',
+    fontWeight: 600,
   },
   mealGrid: {
     flexDirection: 'row',
@@ -423,12 +423,12 @@ const styles = StyleSheet.create({
   mealLabel: {
     fontSize: 12,
     color: Colors.textSecondary,
-    fontWeight: '500',
+    fontWeight: 500,
     marginBottom: 6,
   },
   mealCalories: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: 700,
     color: Colors.text,
   },
   emptyText: {

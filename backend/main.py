@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, File, UploadFile
+from fastapi import FastAPI, HTTPException, File, UploadFile, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
@@ -55,13 +55,11 @@ class WorkoutLog(BaseModel):
 
 class NutritionLog(BaseModel):
     user_id: str
-    image_url: Optional[str] = None
     meal_type: str
     calories: float
     protein: float
     carbs: float
     fat: float
-    ai_advice: Optional[str] = None
     date: str
 
 class ProgressLog(BaseModel):
@@ -204,20 +202,39 @@ async def delete_workout(workout_id: str, user_id: str):
 # ========== NUTRITION LOGS ==========
 
 @app.get("/nutrition-logs/{user_id}")
-async def get_nutrition_logs(user_id: str, date: Optional[str] = None):
+async def get_nutrition_logs(
+    user_id: str,
+    date: Optional[str] = None,
+    authorization: Optional[str] = Header(default=None),
+):
     """جلب سجل التغذية"""
-    logs = db.get_nutrition_logs(user_id, date)
-    
-    if date:
-        summary = db.get_daily_nutrition_summary(user_id, date)
-        return {"logs": logs, "summary": summary}
-    
-    return {"logs": logs}
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="Authentication required")
+
+    access_token = authorization[7:].strip()
+    try:
+        logs = db.get_nutrition_logs(user_id, date, access_token)
+        if date:
+            summary = db.get_daily_nutrition_summary(user_id, date, access_token)
+            return {"logs": logs, "summary": summary}
+        return {"logs": logs}
+    except Exception as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
 
 @app.post("/nutrition-logs")
-async def add_nutrition_log(log: NutritionLog):
+async def add_nutrition_log(
+    log: NutritionLog,
+    authorization: Optional[str] = Header(default=None),
+):
     """إضافة سجل تغذية"""
-    result = db.add_nutrition_log(log.dict())
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="Authentication required")
+
+    access_token = authorization[7:].strip()
+    try:
+        result = db.add_nutrition_log(log.dict(), access_token)
+    except Exception as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
     return {"success": True, "log": result}
 
 @app.get("/nutrition-logs/summary/{user_id}/{date}")

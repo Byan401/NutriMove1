@@ -84,13 +84,12 @@ export const apiService = {
 
   async addNutritionLog(log: {
     user_id: string;
-    image_url?: string;
     meal_type: string;
+    food_name: string;
     calories: number;
     protein: number;
     carbs: number;
     fat: number;
-    ai_advice?: string;
     date: string;
   }) {
     const authHeaders = await getAuthHeaders();

@@ -45,8 +45,8 @@ export default function Nutrition() {
     if (!result.canceled) {
       try {
         await analyzeFood(result.assets[0].uri);
-      } catch {
-        Alert.alert('Error', 'Could not analyze this image. Make sure your backend is running.');
+      } catch (error: any) {
+        Alert.alert('Image analysis failed', error?.message || 'Could not analyze this image.');
       }
     }
   };
@@ -66,8 +66,8 @@ export default function Nutrition() {
     if (!result.canceled) {
       try {
         await analyzeFood(result.assets[0].uri);
-      } catch {
-        Alert.alert('Error', 'Could not analyze this image. Make sure your backend is running.');
+      } catch (error: any) {
+        Alert.alert('Image analysis failed', error?.message || 'Could not analyze this image.');
       }
     }
   };
@@ -77,8 +77,8 @@ export default function Nutrition() {
     try {
       await saveMeal(mealType);
       Alert.alert('Saved!', 'Meal logged successfully');
-    } catch {
-      Alert.alert('Error', 'Failed to save meal');
+    } catch (error: any) {
+      Alert.alert('Error', error?.message || 'Failed to save meal');
     } finally {
       setSaving(false);
     }
@@ -96,7 +96,7 @@ export default function Nutrition() {
 
       {/* Daily Summary */}
       <View style={styles.summaryCard}>
-        <Text style={styles.summaryTitle}>Today's Nutrition</Text>
+        <Text style={styles.summaryTitle}>Today&apos;s Nutrition</Text>
 
         <View style={styles.calorieSection}>
           <Text style={styles.calorieValue}>{Math.round(dailyNutrition.calories)}</Text>
@@ -168,7 +168,9 @@ export default function Nutrition() {
           <View style={styles.emptyState}>
             <Ionicons name="restaurant-outline" size={48} color={Colors.textMuted} />
             <Text style={styles.emptyText}>No meals logged yet</Text>
-            <Text style={styles.emptySubtext}>Take a photo of your food to get started</Text>
+            <Text style={styles.emptySubtext}>
+              {lastResult ? 'Choose a meal type above to save this food.' : 'Take a photo of your food to get started.'}
+            </Text>
           </View>
         ) : (
           recentLogs.map((log, index) => (
@@ -258,7 +260,7 @@ const styles = StyleSheet.create({
   },
   macroValue: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
   },
   analyzingCard: {
@@ -294,7 +296,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.textSecondary,
     marginTop: 16,
   },

@@ -2,12 +2,14 @@ from supabase import create_client, Client
 from dotenv import load_dotenv
 import os
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 class SupabaseDB:
     def __init__(self):
         url = os.getenv("SUPABASE_URL")
         key = os.getenv("SUPABASE_KEY")
+        self.url = url
+        self.key = key
         
         if not url or not key:
             print("⚠️ Warning: SUPABASE_URL or SUPABASE_KEY not found in .env")
@@ -15,6 +17,14 @@ class SupabaseDB:
         else:
             self.client: Client = create_client(url, key)
             print("✅ Supabase connected successfully")
+
+    def client_for_user(self, access_token: str):
+        """Create a request-scoped client so RLS can evaluate auth.uid()."""
+        if not self.url or not self.key:
+            return None
+        client = create_client(self.url, self.key)
+        client.postgrest.auth(access_token)
+        return client
     
     # ========== PROFILES ==========
     def get_profile(self, user_id: str):
@@ -70,11 +80,12 @@ class SupabaseDB:
         return response.data
     
     # ========== NUTRITION LOGS ==========
-    def get_nutrition_logs(self, user_id: str, date: str = None):
+    def get_nutrition_logs(self, user_id: str, date: str = None, access_token: str = None):
         """جلب سجل التغذية"""
-        if not self.client:
-            return []
-        query = self.client.table('nutrition_logs').select('*').eq('user_id', user_id)
+        client = self.client_for_user(access_token) if access_token else self.client
+        if not client:
+            raise RuntimeError("Supabase is not configured. Set SUPABASE_URL and SUPABASE_KEY.")
+        query = client.table('nutrition_logs').select('*').eq('user_id', user_id)
         
         if date:
             query = query.eq('date', date)
@@ -82,16 +93,21 @@ class SupabaseDB:
         response = query.order('created_at', desc=True).execute()
         return response.data
     
-    def add_nutrition_log(self, log_data: dict):
+    def add_nutrition_log(self, log_data: dict, access_token: str = None):
         """إضافة سجل تغذية"""
         if not self.client:
-            return None
-        response = self.client.table('nutrition_logs').insert(log_data).execute()
+            raise RuntimeError("Supabase is not configured. Set SUPABASE_URL and SUPABASE_KEY.")
+        client = self.client_for_user(access_token) if access_token else None
+        if not client:
+            raise ValueError("Authenticated Supabase token required")
+        response = client.table('nutrition_logs').insert(log_data).select().single().execute()
+        if not response.data:
+            raise RuntimeError("Supabase did not return the saved nutrition log.")
         return response.data
     
-    def get_daily_nutrition_summary(self, user_id: str, date: str):
+    def get_daily_nutrition_summary(self, user_id: str, date: str, access_token: str = None):
         """ملخص التغذية اليومية"""
-        logs = self.get_nutrition_logs(user_id, date)
+        logs = self.get_nutrition_logs(user_id, date, access_token)
         
         total = {
             'calories': sum(log.get('calories', 0) for log in logs),

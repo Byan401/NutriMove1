@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import { Ionicons } from '@expo/vector-icons';
@@ -6,6 +6,7 @@ import { Colors } from '../../constants/Colors';
 import { useAuth } from '../../hooks/useAuth';
 import { workoutService } from '../../services/workout.service';
 import { nutritionService } from '../../services/nutrition.service';
+import { useFocusEffect } from 'expo-router';
 import { format, startOfMonth, endOfMonth } from 'date-fns';
 
 export default function CalendarScreen() {
@@ -15,15 +16,7 @@ export default function CalendarScreen() {
   const [dayActivities, setDayActivities] = useState<any>({ workouts: [], meals: [] });
   const [currentMonth, setCurrentMonth] = useState(format(new Date(), 'yyyy-MM'));
 
-  useEffect(() => {
-    loadMonthData();
-  }, [currentMonth, user]);
-
-  useEffect(() => {
-    loadDayActivities();
-  }, [selectedDate, user]);
-
-  const loadMonthData = async () => {
+  const loadMonthData = useCallback(async () => {
     if (!user) return;
 
     const start = format(startOfMonth(new Date(currentMonth)), 'yyyy-MM-dd');
@@ -53,9 +46,9 @@ export default function CalendarScreen() {
     };
 
     setMarkedDates(marked);
-  };
+  }, [currentMonth, selectedDate, user]);
 
-  const loadDayActivities = async () => {
+  const loadDayActivities = useCallback(async () => {
     if (!user) return;
 
     const { data: workouts } = await workoutService.getWorkoutsByDate(user.id, selectedDate);
@@ -65,7 +58,14 @@ export default function CalendarScreen() {
       workouts: workouts || [],
       meals: meals || [],
     });
-  };
+  }, [selectedDate, user]);
+
+  useFocusEffect(
+    useCallback(() => {
+      void loadMonthData();
+      void loadDayActivities();
+    }, [loadDayActivities, loadMonthData])
+  );
 
   const getWorkoutColor = (type: string) => {
     switch (type) {
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   },
   activityTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
     marginBottom: 4,
     textTransform: 'capitalize',

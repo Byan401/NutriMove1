@@ -12,7 +12,7 @@ export default function NotFoundScreen() {
       <View style={styles.container}>
         <Ionicons name="alert-circle-outline" size={100} color={Colors.textMuted} />
         <Text style={styles.title}>Oops!</Text>
-        <Text style={styles.message}>This screen doesn't exist.</Text>
+        <Text style={styles.message}>This screen doesn&apos;t exist.</Text>
         
         <TouchableOpacity 
           style={styles.button}
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: 600,
     color: Colors.text,
   },
 });
